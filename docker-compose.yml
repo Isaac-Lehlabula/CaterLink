@@ -1,0 +1,23 @@
+name: caterlink
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: caterlink-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-caterlink}
+      POSTGRES_USER: ${POSTGRES_USER:-caterlink}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - caterlink-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-caterlink} -d ${POSTGRES_DB:-caterlink}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  caterlink-postgres-data:

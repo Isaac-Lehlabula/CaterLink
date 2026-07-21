@@ -1,0 +1,53 @@
+## .NET
+backend/**/bin/
+backend/**/obj/
+*.user
+*.suo
+.vs/
+artifacts/
+*.received.*
+
+## Flutter / Dart
+mobile/**/.dart_tool/
+mobile/**/.flutter-plugin-dependencies
+mobile/**/.packages
+mobile/**/.pub-cache/
+mobile/**/.pub/
+mobile/**/build/
+mobile/**/ios/Pods/
+mobile/**/ios/.symlinks/
+mobile/**/ios/Flutter/Flutter.framework
+mobile/**/ios/Flutter/Flutter.podspec
+mobile/**/android/.gradle/
+mobile/**/android/local.properties
+mobile/**/**/GeneratedPluginRegistrant.*
+mobile/**/*.g.dart
+mobile/**/*.freezed.dart
+!mobile/**/*.g.dart.example
+mobile/**/coverage/
+mobile/**/.flutter-versions
+
+## IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+.claude/settings.local.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Secrets / environment
+.env
+.env.*
+!.env.example
+**/appsettings.*.local.json
+**/secrets.json
+
+## Docker
+docker-data/
+
+## Logs
+logs/
+*.log
