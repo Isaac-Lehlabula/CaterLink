@@ -57,8 +57,10 @@ CaterLink/
    docker compose up -d
    ```
 
-   This starts a `postgres:16-alpine` container on port `5432` (configurable via `.env`) with a
-   named volume for data persistence. Check status with `docker compose ps`.
+   This starts a `postgres:16-alpine` container on host port `5433` by default (configurable via
+   `.env`'s `POSTGRES_PORT`; the non-standard default avoids colliding with any other local
+   PostgreSQL instance already using `5432`) with a named volume for data persistence. Check
+   status with `docker compose ps`.
 
 3. **Restore and build the backend**
 
